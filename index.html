@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apology Animation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Comic Neue', cursive;
+    overflow: hidden;
+    background: #ffe6f0;
+  }
+
+  .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+  }
+
+  .button {
+    background: pink;
+    border: none;
+    padding: 20px 40px;
+    font-size: 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  .envelope, .message1, .message2, .balloon, .closing {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: #ffe6f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 1s ease;
+    opacity: 0;
+  }
+
+  .active { opacity: 1; }
+
+  .hearts {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    animation: floatHearts 3s linear infinite;
+  }
+
+  @keyframes floatHearts {
+    0% { transform: translate(-50%, 100%); opacity: 1; }
+    100% { transform: translate(-50%, -100%); opacity: 0; }
+  }
+
+  .balloon {
+    cursor: pointer;
+    font-size: 50px;
+  }
+
+  .background-cute {
+    background: linear-gradient(135deg, #ffd6e0, #ffe6f0);
+    width: 100%;
+    height: 100%;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Step 1: Touch to open envelope -->
+  <div class="envelope active">
+    <div style="font-size:50px;">📩</div>
+    <button class="button" onclick="openMessage1()">Touch to open</button>
+  </div>
+
+  <!-- Step 2: Message 1 -->
+  <div class="message1">
+    <div style="font-size: 40px;">💌 I'm sorry Guggu 😢❤️🌸🐻</div>
+    <div class="hearts">💖💖💖</div>
+    <button class="button" onclick="openMessage2()">Swipe</button>
+  </div>
+
+  <!-- Step 3: Message 2 -->
+  <div class="message2">
+    <div class="background-cute"></div>
+    <div style="z-index:1; font-size: 30px; padding: 20px;">
+      I love you mera laddu 💕 and I always will..<br>
+      I'm sorry for all the chaos and I never want to lose you 💖<br>
+      You're my everything.. I can't think myself without you 😘
+    </div>
+    <button class="button" onclick="popBalloon()">Pop the Balloon 🎈</button>
+  </div>
+
+  <!-- Step 4: Balloon -->
+  <div class="balloon">
+    🎈
+  </div>
+
+  <!-- Step 5: Closing -->
+  <div class="closing">
+    <div style="font-size: 40px;">Yours forever 💖 - Suhani</div>
+  </div>
+</div>
+
+<!-- Soft music -->
+<audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+<script>
+  function openMessage1(){
+    document.querySelector('.envelope').classList.remove('active');
+    document.querySelector('.message1').classList.add('active');
+  }
+
+  function openMessage2(){
+    document.querySelector('.message1').classList.remove('active');
+    document.querySelector('.message2').classList.add('active');
+  }
+
+  function popBalloon(){
+    document.querySelector('.message2').classList.remove('active');
+    document.querySelector('.balloon').style.display = 'none';
+    document.querySelector('.closing').classList.add('active');
+  }
+
+  // Optional: Make balloon clickable after message2
+  const balloon = document.querySelector('.balloon');
+  balloon.addEventListener('click', popBalloon);
+
+</script>
+</body>
+</html>
